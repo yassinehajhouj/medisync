@@ -3,8 +3,9 @@ spring:
     name: medisync-api
   datasource:
     url: jdbc:mysql://localhost:3306/medisync?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-    username: root
-    password:
+    username: ${MYSQL_USERNAME:root}
+    # Set the MYSQL_PASSWORD env var (or override here locally). Never commit a real password.
+    password: ${MYSQL_PASSWORD:}
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
